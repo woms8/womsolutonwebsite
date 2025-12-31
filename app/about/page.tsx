@@ -1,41 +1,41 @@
-import React from 'react'
-import { Helmet } from 'react-helmet-async'
-import '../style/About.css'
+'use client';
+
 import Banner from '../components/Banner'
 import WhatisBanner from '../components/WhatisBanner'
 import Map from '../components/Map'
 import { FaBullseye, FaEye, FaHandshake, FaUsers, FaRocket, FaShieldAlt, FaChartLine, FaCogs } from 'react-icons/fa'
 import { AnimatedSection } from '../components/AnimatedSection'
+import { IBanner } from '../interfaces/banner';
+import driver from '@/app/images/driver.png'
 
 export default function About() {
-  return (
-    <>
-      <Helmet>
-        <title>About Us | WOM Solutions</title>
-        <meta
-          name="description"
-          content="WOM Solutions is a technology-driven company simplifying logistics, transportation, warehouse, and inventory operations through smart, scalable software solutions."
-        />
-      </Helmet>
 
-      {/* Banner with animation */}
-      <AnimatedSection animation="fadeUp" delay={0.3} duration={0.8}>
-        <Banner
-          title="Our Commitment to Excellence"
-          description={
-            <>
-              <strong>WOM Solutions</strong> is a technology-driven company dedicated
+  const bannerData : IBanner={
+    imageShow: true,
+    formShow: false,
+    title :'Our Commitment to Excellence',
+    description:(<>
+      <strong>WOM Solutions</strong> is a technology-driven company dedicated
               to simplifying logistics, transportation, warehouse, and inventory
               operations for businesses. We build smart, reliable, and easy-to-use
               software solutions that help organizations improve efficiency, reduce
               costs, and gain better control over their daily operations.
-            </>
-          }
-          image={"https://www.womsolutions.in/static/media/driver.a2f08024.png"}
-          buttons={[
-            { label: "Get In Touch", link: "/contact", type: "btn-primary" },
-            { label: "Our Services", link: "/services", type: "btn-outline" },
-          ]}
+    </>),
+    buttons:[
+      { label: "Get In Touch", link: "/contact", },
+            { label: "Our Services", link: "/services",  },
+    ],
+    image:driver
+  }
+
+  return (
+    <>
+      
+
+      {/* Banner with animation */}
+      <AnimatedSection animation="fadeUp" delay={0.3} duration={0.8}>
+        <Banner
+        {...bannerData}
         />
       </AnimatedSection>
 

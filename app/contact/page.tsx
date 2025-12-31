@@ -1,7 +1,10 @@
+"use client";
+
 import React, { useState } from 'react'
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaBuilding } from 'react-icons/fa'
 import { AnimatedSection } from '../components/AnimatedSection'
 import Map from '../components/Map'
+import { IBanner } from '../interfaces/banner'
 
 const ContactFormSection = () => {
   const [formData, setFormData] = useState({
@@ -12,29 +15,24 @@ const ContactFormSection = () => {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+const bannerData : IBanner={
+    imageShow: true,
+    formShow: false,
+    title :'Our Commitment to Excellence',
+    description:(<>
+      <strong>WOM Solutions</strong> is a technology-driven company dedicated
+              to simplifying logistics, transportation, warehouse, and inventory
+              operations for businesses. We build smart, reliable, and easy-to-use
+              software solutions that help organizations improve efficiency, reduce
+              costs, and gain better control over their daily operations.
+    </>),
+    buttons:[
+      { label: "Get In Touch", link: "/contact", },
+            { label: "Our Services", link: "/services",  },
+    ],
     
-    // Simulate API call
-    setTimeout(() => {
-      console.log('Form submitted:', formData)
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setFormData({ companyName: '', email: '', phone: '', message: '' })
-      }, 3000)
-    }, 1500)
   }
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-  }
+  
 
   return (
     <>
@@ -50,7 +48,7 @@ const ContactFormSection = () => {
                 <p className="text-gray-600">Fill out the form below and we'll get back to you shortly</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form  className="space-y-6">
                 {/* Company Name Field */}
                 <div className="group">
                   <label className="block text-gray-700 text-sm font-medium mb-2">
@@ -61,7 +59,7 @@ const ContactFormSection = () => {
                       type="text"
                       name="companyName"
                       value={formData.companyName}
-                      onChange={handleChange}
+                      
                       placeholder="Enter your company name"
                       required
                       className="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
@@ -82,7 +80,7 @@ const ContactFormSection = () => {
                       type="email"
                       name="email"
                       value={formData.email}
-                      onChange={handleChange}
+                      
                       placeholder="your@email.com"
                       required
                       className="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
@@ -103,7 +101,7 @@ const ContactFormSection = () => {
                       type="tel"
                       name="phone"
                       value={formData.phone}
-                      onChange={handleChange}
+                      
                       placeholder="+91 98765 43210"
                       required
                       className="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all duration-300"
@@ -122,9 +120,9 @@ const ContactFormSection = () => {
                   <textarea
                     name="message"
                     value={formData.message}
-                    onChange={handleChange}
+                   
                     placeholder="Tell us about your requirements..."
-                    rows="5"
+                    
                     required
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300 resize-none"
                   />

@@ -142,7 +142,7 @@ export const menuItems = [
   {
    id:5,
    label:"Contact Us",
-   href:'/contactus'
+   href:'/contact'
   },
   {
     id: 6,
