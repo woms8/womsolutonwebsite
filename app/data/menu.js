@@ -32,6 +32,14 @@ export const menuItems = [
           { title: "Logistics Automation Software", href: "/services/logistics-automation" },
         ],
       },
+
+      {
+       name :"E Way Bill",
+       description: "Warehouse and Inventory Management Software",
+       href :'/services/ewaybill'
+ 
+      },
+
       {
         name: "Warehouse  Management",
         description: "Warehouse and Inventory Management Software",
